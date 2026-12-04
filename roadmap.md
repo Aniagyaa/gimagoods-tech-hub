@@ -1,11 +1,13 @@
 # GIMATech Roadmap
 
-- [ ] Official colour update: apply white 25%, dark brown 35%, lemon green 20%, orange 20% visual balance without changing layouts or functionality
-- [ ] Official colour update: inspect all storefront and administrator pages on desktop and phone
+- [x] Official colour update: exact four palette colours, with requested distribution as visual-balance target (not measured pixel percentages), existing layouts preserved
+- [x] Official colour update: reviewed public pages, sixteen categories and eight products on desktop/tablet/phone, plus administrator password-setup shell
+- [ ] Official colour update: operational administrator dashboard review — existing administrators still require their first-login password change; no password changed for testing
 
-- [ ] Simplified authentication: email/password signup with immediate sessions, private profiles and fixed CUSTOMER role
-- [ ] Simplified authentication: email or username login, homepage links and email password recovery
-- [ ] Simplified authentication: real signup/login/duplicates/recovery and administrator security checks
+- [x] Simplified authentication: verified email/password signup with immediate sessions, private profiles and fixed CUSTOMER role
+- [x] Simplified authentication: email or username login and homepage buttons verified; recovery pages implemented
+- [ ] Simplified authentication: recovery email delivery and completed reset — requires a real receiving inbox; reserved test email correctly rejected, no fake success
+- [x] Simplified authentication: real signup, email/username login, duplicates, wrong passwords, session retention, privacy/role denial, wishlist and signed-in checkout verified; both administrator logins and role permissions verified
 
 - [x] November update: official contact details, real stored contact messages and permission-protected administrator inbox
 - [x] November update: balanced light/lime/charcoal theme across existing pages, remove unavailable newsletter signup
@@ -14,8 +16,8 @@
 
 - [x] Authentication repair: reproduce disabled phone signup/login, implement server-verified three-field login and profile/session handling
 - [x] Authentication repair: add database uniqueness, fixed CUSTOMER membership, account edits and current-password changes
-- [ ] Authentication repair: real registration, uniqueness, session persistence, logout, and customer authorization verification — blocked by disabled phone auth and unconfigured SMS provider
-- [ ] Authentication repair: secure phone password recovery — requires SMS provider setup; do not invent email identifiers
+- [x] Authentication repair: registration, uniqueness, session persistence, logout and authorization verified through replacement email authentication
+- [x] Authentication repair: phone recovery superseded by requested email recovery; SMS is no longer required
 
 - [x] Phase 1: Build original Ghana-focused storefront architecture and logo-aligned lime/charcoal design system
 - [x] Phase 1: Add responsive header, mobile navigation, search entry, account, wishlist, and cart access
