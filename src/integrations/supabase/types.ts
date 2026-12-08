@@ -28,6 +28,7 @@ export type Database = {
           username: string
           username_normalized: string
         }
+        ComputedFields: never
         Insert: {
           auth_email: string
           contact: string
@@ -66,6 +67,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           granted: boolean
@@ -100,18 +102,19 @@ export type Database = {
           administrator_id: string | null
           created_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           resource: string
           resource_id: string | null
           role: Database["public"]["Enums"]["app_role"] | null
           username: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           administrator_id?: string | null
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           resource: string
           resource_id?: string | null
           role?: Database["public"]["Enums"]["app_role"] | null
@@ -122,7 +125,7 @@ export type Database = {
           administrator_id?: string | null
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           resource?: string
           resource_id?: string | null
           role?: Database["public"]["Enums"]["app_role"] | null
@@ -140,6 +143,7 @@ export type Database = {
           phone: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -166,6 +170,7 @@ export type Database = {
           identifier: string
           started_at: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           identifier: string
@@ -185,6 +190,7 @@ export type Database = {
           label: string
           module: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           key: string
@@ -212,6 +218,7 @@ export type Database = {
           username: string
           username_normalized: string
         }
+        ComputedFields: never
         Insert: {
           account_status?: string
           contact: string
@@ -244,6 +251,7 @@ export type Database = {
           permission_key: string
           role: Database["public"]["Enums"]["app_role"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           permission_key: string
@@ -271,6 +279,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -292,6 +301,7 @@ export type Database = {
           product_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
