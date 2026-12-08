@@ -18,3 +18,6 @@
 - Use the light semantic theme globally and a scoped dark-band palette on deliberate dark brand sections, so storefront and administrator pages retain readable contrast.
 
 - Share customer form layout through AuthForm; public recovery routes use the shared verified PASSWORD_RECOVERY event after Auth consumes the URL fragment, so reset cannot bypass password proof or administrator authorization.
+- Keep image buckets private and deliver approved storefront images through short-lived, policy-scoped links; private profile photos use owner-folder paths, and store-image writes require ready administrators with publishing permissions, because workspace public-bucket restrictions and customer privacy must hold at the storage boundary.
+- Keep customer and administrator profile-image references in their separate identity tables and share storage validation/services, because profile photos must not merge authorization domains.
+- Resolve administrator roles through the shared strict role guard, because missing or CUSTOMER-only memberships must never default to ADMIN.

@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { adminPasswordChangeSchema, assertAdminReady } from "./admin-security";
+import { adminPasswordChangeSchema, assertAdminReady, getAdministratorRole } from "./admin-security";
 
 const moduleSchema = z.enum(["analytics", "products", "categories", "inventory", "orders", "customers", "reviews", "finance", "payments", "discounts", "website", "delivery", "whatsapp", "staff", "settings", "security", "audit-logs"]);
 
@@ -21,7 +21,7 @@ export const resolveAdminLogin = createServerFn({ method: "POST" })
     if (error || !auth.session || auth.user.id !== account.user_id) throw new Error("Invalid administrator credentials.");
     const { data: roles } = await supabaseAdmin.from("user_roles").select("role").eq("user_id", account.user_id);
     if (!roles?.length) throw new Error("Invalid administrator credentials.");
-    const role = roles.some(({ role }) => role === "SUPER_ADMIN") ? "SUPER_ADMIN" : "ADMIN";
+    const role = getAdministratorRole(roles);
     await supabaseAdmin.from("admin_accounts").update({ last_login_at: new Date().toISOString() }).eq("user_id", account.user_id);
     await supabaseAdmin.from("audit_logs").insert({ administrator_id: account.user_id, username: account.username, role, action: "session.login", resource: "admin_account", resource_id: account.user_id });
     return { accessToken: auth.session.access_token, refreshToken: auth.session.refresh_token };
@@ -35,7 +35,7 @@ export const getAdminSession = createServerFn({ method: "GET" })
       context.supabase.from("user_roles").select("role").eq("user_id", context.userId),
     ]);
     if (!account || account.status !== "active" || !roles?.length) throw new Error("Administrator access denied.");
-    const role = roles.some(({ role }) => role === "SUPER_ADMIN") ? "SUPER_ADMIN" : "ADMIN";
+    const role = getAdministratorRole(roles);
     const { data: catalogue } = await context.supabase.from("permissions").select("key");
     const permissionChecks = await Promise.all((catalogue ?? []).map(async ({ key }) => {
       const { data } = await context.supabase.rpc("has_permission", { _user_id: context.userId, _permission: key });
@@ -91,7 +91,7 @@ export const recordAdminEvent = createServerFn({ method: "POST" })
     const { data: account } = await context.supabase.from("admin_accounts").select("username, status").eq("user_id", context.userId).maybeSingle();
     const { data: roles } = await context.supabase.from("user_roles").select("role").eq("user_id", context.userId);
     if (!account || account.status !== "active" || !roles?.length) throw new Error("Administrator access denied.");
-    const role = roles.some(({ role }) => role === "SUPER_ADMIN") ? "SUPER_ADMIN" : "ADMIN";
+    const role = getAdministratorRole(roles);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("audit_logs").insert({ administrator_id: context.userId, username: account.username, role, action: data.action, resource: "admin_account", resource_id: context.userId });
     if (error) throw new Error("The administrative action could not be recorded.");
@@ -105,7 +105,7 @@ export const completeAdminPasswordChange = createServerFn({ method: "POST" })
     const { data: account } = await context.supabase.from("admin_accounts").select("username, status").eq("user_id", context.userId).maybeSingle();
     const { data: roles } = await context.supabase.from("user_roles").select("role").eq("user_id", context.userId);
     if (!account || account.status !== "active" || !roles?.length) throw new Error("Administrator access denied.");
-    const role = roles.some(({ role }) => role === "SUPER_ADMIN") ? "SUPER_ADMIN" : "ADMIN";
+    const role = getAdministratorRole(roles);
     const { error: passwordError } = await context.supabase.auth.updateUser({ password: data.password, current_password: data.currentPassword });
     if (passwordError) throw new Error("Password update failed. Check your current password and try a stronger new password.");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

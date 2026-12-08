@@ -22,6 +22,7 @@ export type Database = {
           full_name: string
           last_login_at: string | null
           must_change_password: boolean
+          profile_image: string | null
           status: Database["public"]["Enums"]["admin_status"]
           updated_at: string
           user_id: string
@@ -36,6 +37,7 @@ export type Database = {
           full_name: string
           last_login_at?: string | null
           must_change_password?: boolean
+          profile_image?: string | null
           status?: Database["public"]["Enums"]["admin_status"]
           updated_at?: string
           user_id: string
@@ -49,6 +51,7 @@ export type Database = {
           full_name?: string
           last_login_at?: string | null
           must_change_password?: boolean
+          profile_image?: string | null
           status?: Database["public"]["Enums"]["admin_status"]
           updated_at?: string
           user_id?: string
@@ -214,6 +217,7 @@ export type Database = {
           full_name: string
           id: string
           last_login_at: string | null
+          profile_image: string | null
           updated_at: string
           username: string
           username_normalized: string
@@ -227,6 +231,7 @@ export type Database = {
           full_name: string
           id: string
           last_login_at?: string | null
+          profile_image?: string | null
           updated_at?: string
           username: string
           username_normalized: string
@@ -239,6 +244,7 @@ export type Database = {
           full_name?: string
           id?: string
           last_login_at?: string | null
+          profile_image?: string | null
           updated_at?: string
           username?: string
           username_normalized?: string
@@ -321,6 +327,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_manage_store_images: { Args: { _bucket: string }; Returns: boolean }
       customer_auth_slot: { Args: { _identifier: string }; Returns: boolean }
       has_permission: {
         Args: { _permission: string; _user_id: string }

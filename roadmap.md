@@ -1,5 +1,10 @@
 # GIMATech Roadmap
 
+- [ ] Stage 2: verify connected backend, preserve public email registration and existing customer/administrator records
+- [ ] Stage 2: add private profile-image fields and four protected image-storage buckets with reusable services
+- [ ] Stage 2: verify registration, login, role isolation, storage access and existing pages; report foundation-only boundaries
+- [x] Stage 2: retain Mr. Humphrey and Brown unchanged; user confirmed no replacement or additional administrators
+
 - [x] Official colour update: exact four palette colours, with requested distribution as visual-balance target (not measured pixel percentages), existing layouts preserved
 - [x] Official colour update: reviewed public pages, sixteen categories and eight products on desktop/tablet/phone, plus administrator password-setup shell
 - [ ] Official colour update: operational administrator dashboard review — existing administrators still require their first-login password change; no password changed for testing

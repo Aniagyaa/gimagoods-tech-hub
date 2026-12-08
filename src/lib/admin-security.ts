@@ -12,3 +12,9 @@ export function assertAdminReady(account: { status: string; must_change_password
     throw new Error("Administrator permission denied. Complete password setup before continuing.");
   }
 }
+
+export function getAdministratorRole(roles: readonly { role: string }[] | null) {
+  if (roles?.some(({ role }) => role === "SUPER_ADMIN")) return "SUPER_ADMIN" as const;
+  if (roles?.some(({ role }) => role === "ADMIN")) return "ADMIN" as const;
+  throw new Error("Administrator access denied.");
+}

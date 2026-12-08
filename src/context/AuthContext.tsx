@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 
-export interface CustomerProfile { id: string; full_name: string; contact: string; username: string }
+export interface CustomerProfile { id: string; full_name: string; contact: string; username: string; profile_image: string | null }
 interface AuthContextValue { user: AuthUser | null; profile: CustomerProfile | null; role: "CUSTOMER" | "ADMIN" | "SUPER_ADMIN" | null; loading: boolean; recoverySession: boolean; refreshProfile: () => Promise<void>; signOut: () => Promise<void> }
 const AuthContext = createContext<AuthContextValue | null>(null);
 
@@ -22,7 +22,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(nextUser);
     if (!nextUser) { setProfile(null); setRole(null); return; }
     const [{ data }, { data: roles }] = await Promise.all([
-      supabase.from("profiles").select("id, full_name, contact, username, account_status").eq("id", nextUser.id).maybeSingle(),
+      supabase.from("profiles").select("id, full_name, contact, username, account_status, profile_image").eq("id", nextUser.id).maybeSingle(),
       supabase.from("user_roles").select("role").eq("user_id", nextUser.id),
     ]);
     setProfile(data?.account_status === "active" ? data : null);

@@ -1,8 +1,17 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { adminPasswordChangeSchema, assertAdminReady } from "./admin-security";
+import { adminPasswordChangeSchema, assertAdminReady, getAdministratorRole } from "./admin-security";
 
 describe("administrator security", () => {
+  test("customer or missing memberships never become administrator roles", () => {
+    assert.throws(() => getAdministratorRole([{ role: "CUSTOMER" }]));
+    assert.throws(() => getAdministratorRole([]));
+    assert.throws(() => getAdministratorRole(null));
+  });
+  test("preserves the two distinct administrative levels", () => {
+    assert.equal(getAdministratorRole([{ role: "SUPER_ADMIN" }]), "SUPER_ADMIN");
+    assert.equal(getAdministratorRole([{ role: "ADMIN" }]), "ADMIN");
+  });
   test("first login cannot access operational data before changing the password", () => {
     assert.throws(() => assertAdminReady({ status: "active", must_change_password: true }, true));
   });
